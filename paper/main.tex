@@ -1,0 +1,434 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\_\do\.\do\/\do\-}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\newcommand{\code}[1]{\ifmmode\text{\small\texttt{\nolinkurl{#1}}}\else{\small\texttt{\nolinkurl{#1}}}\fi}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\Heis}{\mathrm{Heis}}
+\newcommand{\Dic}{\mathrm{Dic}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Six Unexplored Frontiers of Erd\H{o}s \#142 in Zero-Mathlib Lean 4]{Six Unexplored Frontiers of Additive Combinatorics and Erd\H{o}s Problem \#142 in Zero-Mathlib Lean 4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Repository: \href{https://github.com/0thernes/erdos-142-unexplored-frontiers}{github.com/0thernes/erdos-142-unexplored-frontiers} (Archive ID \code{0TH-2026-087}). This preprint has not undergone external journal peer review; AI assistance under human direction is disclosed in Section~\ref{sec:verification}.}
+
+\subjclass[2020]{11B25, 11B30, 05D10, 05C69, 20D60, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Roth's theorem, Varnavides' theorem, Croot--Sisask almost-periodicity, Kelley--Meka physical-space positivity, 3D corners, non-abelian 3-AP-free sets, $k$-AP saturation, Erd\H{o}s Problem \#160, Paley graphs, odd-cycle Shannon capacity, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean~4.36.0 formalization (\code{16} files, \code{13,989} lines, \code{481} theorems, \code{64} axiom-audited headline declarations strictly within \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}, verified by \code{leanchecker --fresh} and an AST-audited zero-float Python oracle) spanning six additive-combinatorial and extremal frontiers surrounding Erd\H{o}s Problem~\#142.
+\emph{(1)~Effective Double-Exponential Fourier Roth and Varnavides:} Working purely over exact $\QQ(i)$ with no real analysis and no Szemer\'edi regularity lemma, we formalize Roth's~(1953) density increment with a machine-checked double-exponential threshold $N_0(D) \le 2^{2^{16384 D}}$ ($r_3(N) = O(N/\log\log N)$) together with quantitative Varnavides~(1959) 3-AP supersaturation.
+\emph{(2)~Croot--Sisask and Kelley--Meka Engine:} Over arbitrary finite abelian groups, we prove combinatorial Croot--Sisask~(2010) $L^2$ and $L^4$ almost-periodicity, Kelley--Meka~(2023) physical-space all-degree positivity without Fourier transforms, $L^{2m}$-sifting, and the sharp 3-AP-free additive-energy variance bound $|A|(|A|^2-n)^2 \le (n-|A|)(nE(A)-|A|^4)$.
+\emph{(3)~3D Corners and Non-Abelian Extremals:} We establish the strict $20 \to 18$ LP gap in $(\ZZ/3\ZZ)^3$, the unconditional all-$n$ ceiling $3 c_3(\FF_3^n) \le 2 \cdot 27^n$, exact all-$m$ equation-3-AP formulas for every dihedral group $D_{2m}$ ($m+1$ odd, $m+2$ even) and dicyclic group $\Dic_{4m}$ ($2m$ odd, $2m+2$ even), and complete exact $(r_3^{\mathrm{prog}}, r_3^{\mathrm{eq}})$ values for all eight non-abelian groups of orders $26$--$30$ (independently cross-checking $c_3(\ZZ/3\ZZ)=18$ and $\Heis_3(\FF_3)$ from \code{0TH-2026-085}).
+\emph{(4)~Unconditional All-$N$ $k=4$ Saturation:} Every maximal 4-AP-free subset $A \subseteq [0,N)$ satisfies $3(N-1) \le 2|A|^2$ ($s_4(N) \ge \sqrt{3/2}\sqrt{N-1}$, zero linear error term) for all $N \in \NN$.
+\emph{(5)~Erd\H{o}s~\#160 Towers and Paley--S\'ark\"ozy Through $p=541$:} We prove a universal cyclic digit-lifting theorem giving $h(43^t) \le 9^t$ ($\log_{43} 9 \approx 0.584182$), $h(41^t) \le 9^t$, and $h(31^t) \le 8^t$ for all $t \in \NN$, and close the three new consecutive Paley--S\'ark\"ozy primes $p \in \{509(9), 521(9), 541(11)\}$ (extending unbroken formal coverage from $44$ to $47$ consecutive primes $p \equiv 1 \pmod 4$ through $541$, while cross-checking $449, 457, 461$ from \code{0TH-2026-086}).
+\emph{(6)~Infinite Fermat Odd-Cycle Shannon Tower and $D=8$ Records:} We prove the two-parameter infinite bound $\alpha(C_n^{2b}) \ge (j^2+1)n^{2b-2}$ ($b \ge 1$, $j \ge 2^b$, $n \ge 2^b j + 1$), whose Fermat specialization $n = 4^b+1$ yields $\alpha(C_{4^b+1}^{2b}) \ge (4^b+1)^{2b-1}$---certifying $\Theta(C_{65}) \ge 65^{5/6} > 32.416127400968$ (beating \code{0TH-2026-084}'s $32.358681$) and $\Theta(C_{257}) \ge 257^{7/8} > 128.437393344614$---together with eight new zero-overlap $D=8$ records $C_{47}, C_{51}, C_{55}, C_{59}, C_{71}, C_{75}, C_{79}, C_{83}$.
+Erd\H{o}s Problem~\#142, asymptotic bounds on $r_k(N)$ beyond the current literature, asymptotic Erd\H{o}s~\#160, and exact values of $\Theta(C_n)$ ($n \ge 7$) remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Scope}
+\label{sec:intro}
+
+Erd\H{o}s and Tur\'an~\cite{ErdosTuran1936} introduced the maximal cardinality $r_k(N)$ of a $k$-term arithmetic-progression-free ($k$-AP-free) subset of $\{0,1,\dots,N-1\}$, and Erd\H{o}s Problem~\#142 asks for an asymptotic formula (or sharp quantitative determination) for $r_k(N)$ as $N \to \infty$, a problem that remains open worldwide.
+Following Roth's Fourier-analytic proof of $r_3(N) = O(N/\log\log N)$~\cite{Roth1953}, Szemer\'edi's density theorem for all $k \ge 3$~\cite{Szemeredi1975}, Croot--Sisask almost-periodicity~\cite{CrootSisask2010}, and Kelley--Meka's quasipolynomial breakthrough for $3$-APs~\cite{KelleyMeka2023}, additive combinatorics has radiated into rich neighboring problems: higher-dimensional corners~\cite{AjtaiSzemeredi1974}, non-abelian $3$-AP extremals, progression saturation~\cite{CsajbokNagy2025}, $3$-colored $4$-AP avoidance (Erd\H{o}s Problem~\#160), square-difference-free subsets of finite fields~\cite{Sarkozy1978,HansonPetridis2021}, and Shannon capacities of odd cycles~\cite{Lovasz1979,Bohman2003,PolakSchrijver2019}.
+
+This monograph accompanies a sovereign, zero-Mathlib Lean~4.36.0 codebase (\code{erdos-142-unexplored-frontiers}, Archive ID~\code{0TH-2026-087}) targeting six previously unformalized or unclosed frontiers across this landscape.
+Every theorem is formalized from scratch in Lean~4.36.0 core with \code{autoImplicit = false}, \code{warningAsError = true}, zero \code{sorry}, zero \code{admit}, zero \code{native\_decide}, and zero floating-point arithmetic.
+To maintain strict epistemic hygiene across the \code{0thernes} archive, Table~\ref{tab:overview} explicitly distinguishes (i)~brand-new theorems and records proved here, (ii)~zero-Mathlib formalizations of classical literature theorems, and (iii)~independent cross-verifications of results that also appeared in concurrent archive entries \code{0TH-2026-082}--\code{086}~\cite{Donahue2026V67,Donahue2026TenFrontiers,Donahue2026KaramZ4,Donahue2026SevenPillars}, which are credited rather than double-counted.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the six pillars, eleven crowns, core contributions, and Lean~4.36.0 modules.}
+\label{tab:overview}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Pillar & Crowns & Core Contribution & Primary Module \\
+\midrule
+P1 & C1--C2 & Double-exp.\ Fourier Roth $N_0(D) \le 2^{2^{16384 D}}$ + Varnavides & \texttt{IntegerRothFinal.lean} \\
+P2 & C3--C4 & Croot--Sisask $L^2/L^4$ + Kelley--Meka positivity/sifting/energy & \texttt{CrootSisaskKelleyMeka.lean} \\
+P3 & C5--C7 & $3 c_3(\FF_3^n) \le 2 \cdot 27^n$; all-$m$ $D_{2m}/\Dic_{4m}$; 8/8 order 26--30 & \texttt{Corners3DAndNonAbelian30.lean} \\
+P4 & C8 & Unconditional all-$N$ $k=4$ saturation $3(N-1) \le 2|A|^2$ & \texttt{SaturationK4AndShannonTower.lean} \\
+P5 & C9--C10 & All-$t$ Erd\H{o}s~\#160 $h(43^t) \le 9^t$; Paley $509, 521, 541$ ($\le 541$) & \texttt{Paley541AndErdos160.lean} \\
+P6 & C11 & Infinite 2-param.\ \& Fermat Shannon towers + 8 $D=8$ records & \texttt{SaturationK4AndShannonTower.lean} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Pillar 1: Effective Double-Exponential Fourier Roth and Varnavides}
+\label{sec:pillar1}
+
+Earlier zero-Mathlib work in \code{0TH-2026-086}~\cite{Donahue2026SevenPillars} formalized qualitative integer Roth ($r_3(N) = o(N)$) via Szemer\'edi's weighted regularity lemma and triangle removal, yielding an Ackermann/tower-type threshold.
+Here we eliminate the regularity lemma altogether and formalize Roth's~(1953) original Fourier-analytic density-increment proof~\cite{Roth1953} directly over the exact Gaussian rationals $\QQ(i)$ (\code{QRatAndCQ.lean}), replacing $\exp(2\pi i \theta)$ by exact rational Pythagorean circle approximations $(u^2-v^2)/(u^2+v^2) + i\,(2uv)/(u^2+v^2)$ (\code{IntegerRothPythagorean.lean}).
+
+Let $\code{ThreeAPFree}(N, A)$ assert that no $x, y, z \in [0, N)$ with $x \ne y$ and $x + z = 2y$ lie in $A$, let $|A| = \code{countIn}(N, A)$, and let $\code{count3AP}(N, A)$ count ordered non-trivial progressions $(a, a+s, a+2s)$ with $s \ge 1$ and $a+2s < N$.
+Define the single-step increment threshold
+\[
+  \mathrm{stepBound}(D, m) = 3\bigl(65536 D^2 (m+1) + 1\bigr)^2 + 4096 D^2 + 12,
+\]
+its $k$-fold iterate $\mathrm{iterStepBound}(D, k, m)$, and the well-founded recursion $\mathrm{rothN0}(0) = \mathrm{rothN0}(1) = 3$, $\mathrm{rothN0}(D+2) = \mathrm{iterStepBound}(D+2, 2048(D+2), \mathrm{rothN0}(\lfloor (D+3)/2 \rfloor))$.
+
+\begin{theorem}[Crown 1: Effective Quantitative Integer Roth~\cite{Roth1953}]
+\label{thm:roth}
+In \textup{\code{Unexplored.IntegerRoth}}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \textup{(\code{roth_1953_integer_effective_quantitative})} For every integer $D \ge 1$, every $N \ge \mathrm{rothN0}(D)$, and every $3$-AP-free subset $A \subseteq [0, N)$, we have $D \cdot |A| < N$.
+  \item \textup{(\code{rothN0_double_exp_upper}, zero \code{Classical.choice})} For every $D \ge 1$,
+  \[
+    \mathrm{rothN0}(D) \;\le\; 2^{2^{16384 D}}.
+  \]
+  Consequently, $r_3(N) = O(N / \log\log N)$ holds with an explicit, machine-checked constant.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Given $A \subseteq [0, N)$ with density $\alpha = |A|/N \ge 1/D$ and $N \ge \mathrm{stepBound}(D, M_{\mathrm{tgt}})$, set $L = \lfloor N/3 \rfloor$ and split $[0, 3L)$ into three equal blocks $A_0, A_1, A_2$.
+If the middle block $A_1$ carries less than $1/6$ of the elements of $A \cap [0, 3L)$, then $\max(|A_0|, |A_2|) \ge \frac{5}{4}\beta L$, immediately giving a density increment on a length-$L$ subinterval.
+Otherwise, $3$-AP-freeness forces a large rational discrete Fourier coefficient of the balanced function $f_A = 1_A - \beta$ on an exact prime modulus $P > 2N$, extracted via Parseval's identity in $\QQ(i)$ (\code{IntegerRothTheorem.lean}).
+Approximating the maximizing rational phase by Dirichlet's pigeonhole principle on denominators $q \le Q$ yields an arithmetic subprogression of length $M \ge M_{\mathrm{tgt}}$ on which the phase oscillates by at most $\varepsilon$, turning the large Fourier bias into a strict density increment $\alpha \mapsto \alpha + 1/(2048 D^2)$ (\code{IntegerRothCrowns.lean}, \code{IntegerRothFinal.lean}).
+At most $2048 D$ steps double the density from $1/D$ to $2/D$, feeding strong recursion on $D$ down to $D = 1$.
+Tracking the quadratic blow-up $\mathrm{stepBound}(D, m) \le 2^{2^{s+2}}$ under $m \le 2^{2^s}$ yields $\mathrm{rothN0}(D) \le 2^{2^{16384 D}}$ purely in \code{Nat} arithmetic without \code{Classical.choice}.
+\end{proof}
+
+Averaging over all subprogressions of length $M = \mathrm{rothN0}(2D)$ and step $d \in [1, \lfloor N/(8DM)\rfloor]$ immediately yields quantitative Varnavides supersaturation~\cite{Varnavides1959} with our double-exponential threshold.
+
+\begin{theorem}[Crown 2: Quantitative Varnavides Supersaturation~\cite{Varnavides1959}]
+\label{thm:varnavides}
+In \textup{\code{varnavides_integer_3ap_supersaturation}}: for all $D \ge 1$, all $N \ge 8 D \cdot \mathrm{rothN0}(2D)$, and every subset $A \subseteq [0, N)$ satisfying $N \le D \cdot |A|$,
+\[
+  N^2 \;\le\; 64 D^2 \bigl(\mathrm{rothN0}(2D)\bigr)^3 \cdot \textup{\code{count3AP}}(N, A).
+\]
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar 2: Combinatorial Croot--Sisask Almost-Periodicity and Kelley--Meka Physical-Space Engine}
+\label{sec:pillar2}
+
+Let $G = (\mathrm{Fin}\,n, +, 0, -)$ be an arbitrary finite abelian group (\code{AbGroup n} in \code{CrootSisaskKelleyMeka.lean}).
+For $f : G \to \ZZ$ and $B \subseteq G$, write $(f * 1_B)(x) = \sum_{b \in B} f(x - b)$ (\code{convInd}), $\|f\|_2^2 = \sum_{x \in G} f(x)^2$, and $\|f\|_4^4 = \sum_{x \in G} f(x)^4$.
+All statements below are exact cleared-integer inequalities with zero division and zero Mathlib imports.
+
+\begin{theorem}[Crown 3: Combinatorial Croot--Sisask Almost-Periodicity~\cite{CrootSisask2010}]
+\label{thm:cs}
+Let $G$ be any finite abelian group, $f : G \to \ZZ$, $k \in \NN$, and $B, S, U \subseteq G$ with $B + S \subseteq U$ and $|B|, |U| > 0$.
+Then there exists $S_0 \subseteq S$ satisfying $|S| \cdot |B|^k \le 2 |U|^k |S_0|$ such that for all $s_1, s_2 \in S_0$ with $t = s_1 - s_2$:
+\begin{align*}
+  k^2 \sum_{x \in G} \bigl((f * 1_B)(x + t) - (f * 1_B)(x)\bigr)^2 &\;\le\; 8 k |B|^2 \|f\|_2^2,\\
+  k^4 \sum_{x \in G} \bigl((f * 1_B)(x + t) - (f * 1_B)(x)\bigr)^4 &\;\le\; 1536 k^2 |B|^4 \|f\|_4^4,
+\end{align*}
+formalized as \textup{\code{croot_sisask_almost_periodicity_L2}} and \textup{\code{croot_sisask_almost_periodicity_L4}}.
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Over the product space $B^k$, define the empirical convolution error
+\[
+  \mathcal{E}(b_1,\dots,b_k; x) \;=\; |B| \sum_{i=1}^k f(x - b_i) - k(f * 1_B)(x).
+\]
+Exact pairwise orthogonality of centered i.i.d.\ draws yields the $L^2$ second-moment identity
+\[
+  \sum_{\mathbf{b} \in B^k} \|\mathcal{E}(\mathbf{b})\|_2^2 \;\le\; k |B|^{k+2} \|f\|_2^2,
+  \qquad
+  \sum_{\mathbf{b} \in B^k} \|\mathcal{E}(\mathbf{b})\|_4^4 \;\le\; 48 k^2 |B|^{k+4} \|f\|_4^4,
+\]
+where the $L^4$ Marcinkiewicz--Zygmund bound expands the $4$-fold sum and bounds diagonal and paired-index terms via Cauchy--Schwarz.
+Markov's inequality extracts a large set of good $k$-tuples, and double-counting translates $\mathbf{b} + s \in U^k$ ($s \in S$) via Cauchy--Schwarz / pigeonhole produces a single anchor tuple $\mathbf{u} \in U^k$ whose fiber $S_0 = \{s \in S : \mathbf{u} - s \in B_{\mathrm{good}}^k\}$ satisfies $|S||B|^k \le 2|U|^k|S_0|$; the triangle inequality in $L^2$ ($2^2$) and $L^4$ ($2^4 \cdot 2 = 32$) closes both constants ($8$ and $1536 = 32 \cdot 48$).
+\end{proof}
+
+Next, we formalize three core physical-space pillars of Kelley--Meka~\cite{KelleyMeka2023} without any Fourier analysis:
+
+\begin{theorem}[Crown 4: Kelley--Meka Physical-Space Positivity, $L^{2m}$-Sifting, and Additive-Energy Excess]
+\label{thm:km}
+Let $G$ be a finite abelian group of order $n$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \textup{(\code{kelley_meka_physical_all_degree_positivity})} For every $A \subseteq G$, every $g : G \to \ZZ$, and every $k \in \NN$,
+  \[
+    \sum_{\mathbf{a}, \mathbf{b} \in A^k} \sum_{z \in G} g(z)\, g\!\left(z + \sum_{i=1}^k a_i - \sum_{i=1}^k b_i\right)
+    \;=\;
+    \sum_{z \in G} \left(\sum_{\mathbf{a} \in A^k} g\!\left(z + \sum_{i=1}^k a_i\right)\right)^{\!2}
+    \;\ge\; 0.
+  \]
+  \item \textup{(\code{kelley_meka_physical_sifting_L2m})} For $A, B \subseteq G$, $m \ge 1$, $C \ge 0$, $\Lambda \ge 2 C^{2m}$, and $(1_A \circ 1_B)(x) = |A \cap (B + x)|$, if $\Lambda (|A||B|)^{2m} \le n^{2m-1} \sum_{x \in G} (1_A \circ 1_B)(x)^{2m}$, then $T = \{x \in G : n (1_A \circ 1_B)(x) \ge C |A||B|\}$ satisfies
+  \[
+    \Lambda n (|A||B|)^{2m} \;\le\; 2 |T| (n |A|)^{2m}.
+  \]
+  \item \textup{(\code{kelley_meka_3ap_free_additive_energy_excess})} Suppose $G$ admits a doubling section $\mathrm{half} : G \to G$ with $2\,\mathrm{half}(x) = x$ for all $x \in G$ (e.g., any odd-order abelian group). If $A \subseteq G$ is $3$-AP-free and $E(A) = \sum_{z \in G} r_{A+A}(z)^2$ is its additive energy, then
+  \[
+    |A|\bigl(|A|^2 - n\bigr)^2 \;\le\; (n - |A|)\bigl(n E(A) - |A|^4\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+Part~(iii) proves via a single balanced-function Cauchy--Schwarz pairing $\langle n r_{A+A} - |A|^2, f_A \circ \mathrm{half} \rangle = -n|A|(|A|^2 - n)$ that every $3$-AP-free set of density $\alpha > n^{-1/2}$ carries a strict additive-energy variance excess above the random expectation $|A|^4/n$.
+
+\FloatBarrier
+
+\section{Pillar 3: 3D Corners and Non-Abelian 3-AP Extremals}
+\label{sec:pillar3}
+
+\subsection{3D Corners in \texorpdfstring{$(\ZZ/3\ZZ)^3$}{(Z/3Z)3} and \texorpdfstring{$(\FF_3^n)^3$}{(F3n)3}}
+A subset $A \subseteq G^3$ is \emph{$3$D-corner-free} if it contains no quadruple $\{(x,y,z),\allowbreak (x+d,y,z),\allowbreak (x,y+d,z),\allowbreak (x,y,z+d)\}$ with $d \ne 0$.
+In \code{Corners3DAndNonAbelian30.lean}, we independently certify $c_3(\ZZ/3\ZZ) = 18$ via a $18$-point witness and a proved-sound \code{HyperTree} kernel refutation (also independently certified via a BTree in concurrent archive entry \code{0TH-2026-085}~\cite{Donahue2026KaramZ4}, which we credit and do not double-count), and establish two new consequences:
+
+\begin{theorem}[Crown 5: Strict $20 \to 18$ LP Gap and All-$n$ $\FF_3^n$ Ceiling]
+\label{thm:corners3d}
+In \textup{\code{Unexplored.Corners3DNonAbelian}}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \textup{(\code{corners3D_Z3_exact_and_lp_gap})} The uniform fractional packing $w \equiv 3/4$ on $(\ZZ/3\ZZ)^3$ satisfies $\sum_{u \in e} w(u) \le 3$ on every $4$-element $3$D corner with total weight $81/4 = 20.25$ (integer floor $20$), strictly exceeding the exact integer extremal $c_3(\ZZ/3\ZZ) = 18$.
+  \item \textup{(\code{corners3D_F3n_all_n_upper})} For every $n \ge 1$ and every $3$D-corner-free subset $A \subseteq (\FF_3^n)^3$,
+  \[
+    3 \cdot |A| \;\le\; 2 \cdot 27^n.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The all-$n$ bound~(ii) partitions $(\FF_3^n)^3$ into $27^{n-1}$ disjoint $(\ZZ/3\ZZ)^3$-fibers along the first coordinate triple $(x_0, y_0, z_0)$; every fiber is $3$D-corner-free in $(\ZZ/3\ZZ)^3$ and hence has size $\le 18 = \frac{2}{3} \cdot 27$.
+This complements the binary ceiling $4 c_3(\FF_2^n) \le 3 \cdot 8^n$ proved in \code{0TH-2026-085}.
+
+\subsection{Infinite Dihedral and Dicyclic Closed-Form Theorems}
+In a finite non-abelian group $G$, two non-equivalent $3$-AP notions diverge: \emph{progression-free} sets avoid pairwise distinct $(a, ad, ad^2)$ ($r_3^{\mathrm{prog}}(G)$), whereas \emph{equation-free} sets avoid $x, y, z \in A$ with $x \ne z$ and $xz = y^2$ ($r_3^{\mathrm{eq}}(G)$).
+Specializing the dihedral doubling law of \code{0TH-2026-084}~\cite{Donahue2026TenFrontiers} to $D_{2m}$ gives \code{dihedral_prog_exact} ($r_3^{\mathrm{prog}}(D_{2m}) = 2 r_3(\ZZ/m\ZZ)$ for all $m \ge 3$).
+Our brand-new infinite closed-form theorems settle $r_3^{\mathrm{eq}}$ completely for \emph{every} dihedral group $D_{2m}$ and \emph{every} dicyclic group
+\[
+  \Dic_{4m} \;=\; \langle a, x \mid a^{2m} = 1,\ x^2 = a^m,\ x a x^{-1} = a^{-1} \rangle:
+\]
+
+\pagebreak[3]
+\begin{theorem}[Crown 6: Exact All-$m$ Equation-3-AP Formulas for $D_{2m}$ and $\Dic_{4m}$]
+\label{thm:dih_dic}
+In \textup{\code{Unexplored.Corners3DNonAbelian}}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \textup{(\code{dihedral_eq_exact})} For every integer $m \ge 3$,
+  \[
+    r_3^{\mathrm{eq}}(D_{2m}) \;=\; \begin{cases} m + 1 & \text{if } m \text{ is odd}, \\ m + 2 & \text{if } m \text{ is even}. \end{cases}
+  \]
+  \item \textup{(\code{dicyclic_eq_exact})} For every integer $m \ge 2$,
+  \[
+    r_3^{\mathrm{eq}}(\Dic_{4m}) \;=\; \begin{cases} 2m & \text{if } m \text{ is odd}, \\ 2m + 2 & \text{if } m \text{ is even}. \end{cases}
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof architecture (Square-Locking)]
+Every reflection in $D_{2m}$ satisfies $r^2 = 1$, and every non-rotation in $\Dic_{4m}$ satisfies $r^2 = a^m$.
+Taking all non-rotations together with all rotations whose square matches that common target ($1$ in $D_{2m}$; $a^m$ in $\Dic_{4m}$) yields a set whose elements all share the same square and whose distinct products never hit that square, achieving the exact target size.
+Conversely, for any equation-3-AP-free set $A = A_0 \sqcup A_1$ (rotations $A_0$, non-rotations $A_1$), if $A_1 = \emptyset$ then step-$1$ averaging gives $3|A_0| \le 2|R|$ ($|R|=m$ or $2m$).
+If $A_1 \ne \emptyset$, any $r \in A_1$ forces $A_0$ to avoid antipodal pairs $\{i, c - i\}$ ($c=0$ or $m$), giving $2|A_0| \le |R| + \#\text{fixed}$.
+If $A_0$ contains any element $t$ outside the fixed-point set, then $t^2 \ne r^2$ creates a non-zero shift $d$ pairing $A_1$ into disjoint forbidden pairs, giving $2|A_1| \le |R|$ and hence $|A| \le |R| + \frac{1}{2}\#\text{fixed} \le \text{target}$; otherwise $A_0$ lies entirely inside the fixed points, giving $|A| \le \#\text{fixed} + |R| = \text{target}$.
+\end{proof}
+
+\subsection{Complete Classification of All Eight Non-Abelian Groups of Orders 26--30}
+Combining Crown~6, CRT embeddings $\ZZ/15\ZZ \hookrightarrow C_3 \times D_{10}, C_5 \times S_3$, antipodal-free cyclic certificates for $\Dic_{28}$, explicit automorphism groups for $\Heis_3(\FF_3)$ and $C_9 \rtimes C_3$, and proved-sound \code{HyperTree} kernel certificates (\code{decide +kernel}), we complete the exact classification of all eight non-abelian groups of orders $26 \le |G| \le 30$ (Table~\ref{tab:nonabelian}), extending the complete order $12$--$24$ atlas of \code{0TH-2026-084}~\cite{Donahue2026TenFrontiers} and independently cross-verifying $\Heis_3(\FF_3)$ from \code{0TH-2026-085}~\cite{Donahue2026KaramZ4}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete exact $(r_3^{\mathrm{prog}}(G), r_3^{\mathrm{eq}}(G))$ classification of all eight non-abelian groups of orders $26$--$30$ (Crown~7).}
+\label{tab:nonabelian}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Group $G$ & $|G|$ & $r_3^{\mathrm{prog}}(G)$ & $r_3^{\mathrm{eq}}(G)$ & Proof Method / Provenance \\
+\midrule
+$D_{26}$ & $26$ & $8$ & $14$ & Crown~6 + $r_3(\ZZ/13\ZZ) = 4$ (New) \\
+$\Heis_3(\FF_3)$ & $27$ & $9$ & $10$ & Explicit $\mathrm{Aut}$ + \code{HyperTree} (Cross-check of \code{0TH-2026-085}) \\
+$C_9 \rtimes C_3$ & $27$ & $8$ & $8$ & Explicit $\mathrm{Aut}$ + \code{HyperTree} (New) \\
+$D_{28}$ & $28$ & $12$ & $16$ & Crown~6 + $r_3(\ZZ/14\ZZ) = 6$ (New) \\
+$\Dic_{28}$ & $28$ & $8$ & $14$ & Antipodal-free $\ZZ/14\ZZ$ cert + Crown~6 (New) \\
+$D_{30}$ & $30$ & $8$ & $16$ & Crown~6 + $r_3(\ZZ/15\ZZ) = 4$ (New) \\
+$C_3 \times D_{10}$ & $30$ & $8$ & $12$ & CRT $\ZZ/15\ZZ$ split + \code{HyperTree} (New) \\
+$C_5 \times S_3$ & $30$ & $8$ & $10$ & Zero-search algebraic ($4 + 3 \cdot r_3(\ZZ/5\ZZ) = 10$, New) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Pillar 4: Unconditional All-\texorpdfstring{$N$}{N} \texorpdfstring{$k=4$}{k=4} Saturation Bound}
+\label{sec:pillar4}
+
+A subset $A \subseteq [0, N)$ is \emph{maximal $4$-AP-free} (\code{IsMaximal4APFree N A}) if $A$ contains no non-trivial $4$-AP $(a, a+d, a+2d, a+3d)$ ($d \ge 1, a+3d < N$) and every $x \in [0, N) \setminus A$ completes at least one $4$-AP inside $[0, N)$ with three elements of $A$.
+Let $s_4(N)$ denote the minimum size of a maximal $4$-AP-free subset of $[0, N)$.
+Extending the mod-$4$ parity saturation method initiated for $3$-APs in \code{0TH-2026-082}~\cite{Donahue2026V67} (cf.\ \cite{CsajbokNagy2025}), we prove an unconditional, zero-error-term quadratic lower bound valid for \emph{every} $N \in \NN$:
+
+\begin{theorem}[Crown 8: Unconditional All-$N$ $k=4$ Saturation Bound]
+\label{thm:satk4}
+In \textup{\code{Unexplored.SatK4Shannon.saturation_k4_all_N}}: for every $N \in \NN$ and every maximal $4$-AP-free subset $A \subseteq [0, N)$,
+\[
+  3(N - 1) \;\le\; 2 |A|^2 \qquad\text{and}\qquad 25(N - 1) \;\le\; 18 |A|^2.
+\]
+Equivalently, $s_4(N) \ge \sqrt{3/2}\,\sqrt{N-1} \approx 1.224745\,\sqrt{N-1}$ for every $N \in \NN$, with zero linear error term.
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Partition $A$ into residue classes $a_j = |\{x \in A : x \equiv j \pmod 4\}|$ ($j \in \{0,1,2,3\}$), with parity counts $e_0 = a_0 + a_2$, $e_1 = a_1 + a_3$, $|A| = e_0 + e_1$, and interval parity counts $N_0 = \lceil N/2 \rceil$, $N_1 = \lfloor N/2 \rfloor$ ($N - 1 \le 2 N_r$).
+For each parity $r \in \{0, 1\}$, every missing element $x \in [0, N) \setminus A$ with $x \equiv r \pmod 2$ is covered by a $4$-AP in one of three modes:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Outer even-$d$ position} ($\code{OutEven}$): the two middle elements $u < v$ lie in $A_r$, and $4$-AP-freeness of $A$ makes the outer covering map $(u,v) \mapsto 2u-v$ (when $2v-u \in A$) else $2v-u$ single-valued, giving $2|\code{OutEven}| + e_r \le e_r^2$.
+  \item \emph{Inner even-$d$ position} ($\code{InEven}$): the two outer elements $u < v$ share the same residue mod~$4$ ($v - u = 2d \equiv 0 \pmod 4$) and determine $x = (u+v)/2$ uniquely, giving $2|\code{InEven}| + e_r \le a_r^2 + a_{r+2}^2$.
+  \item \emph{Odd-$d$ position} ($\code{OddD}$): simultaneously bounded by $|\code{OddD}| \le e_r e_{1-r}$ via $(w,z) \mapsto 2z - w$ on $A_r \times A_{1-r}$ \emph{and} by $|\code{OddD}| \le 2 a_{1-r} a_{3-r}$ via the two opposite-mod-$4$ elements of parity $1-r$ in the $4$-AP (which determine at most two candidate missing elements via two single-valued maps $\varphi_1, \varphi_2$).
+\end{itemize}
+Combining these bounds gives both $N_r + a_r a_{r+2} \le e_r^2 + e_r e_{1-r}$ and $N_r + a_r a_{r+2} \le e_r^2 + 2 a_{1-r} a_{3-r}$.
+Using $4 a_j a_{j+2} \le e_j^2$, summing across $r \in \{0,1\}$ and splitting on whether $e_0, e_1$ lie inside the balanced cone $2 e_0 \le 3 e_1 \land 2 e_1 \le 3 e_0$ (where $8 s^2 + 7 t^2 \le 4(s+t)^2$ by exact integer factorization $(2s-t)(3t-2s) \ge 0$) or outside it (where the sparser parity alone enforces $3(N-1) \le 6 N_r \le 2(e_0+e_1)^2$) proves $3(N-1) \le 2|A|^2$ unconditionally for all $N \in \NN$.
+\end{proof}
+
+\FloatBarrier
+
+\section{Pillar 5: All-\texorpdfstring{$t$}{t} Erd\H{o}s \#160 Product Towers and Paley--S\'ark\"ozy Closures Through \texorpdfstring{$p = 541$}{p = 541}}
+\label{sec:pillar5}
+
+\subsection{Universal Cyclic Digit Lifting for Erd\H{o}s Problem \#160}
+Erd\H{o}s Problem~\#160 asks for the minimum number of colors $h(N)$ needed to color $[0, N)$ so that every non-trivial $4$-AP uses at least three distinct colors.
+In \code{Paley541AndErdos160.lean}, we prove a general base-$m$ lifting theorem:
+
+\begin{theorem}[Crown 9: Universal Erd\H{o}s \#160 Cyclic Lift and Three Sharper All-$t$ Towers]
+\label{thm:erdos160}
+In \textup{\code{Unexplored.PaleyErdos160}}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \textup{(\code{erdos160_cyclic_lift_all_t})} If $\mathrm{base} : \ZZ/m\ZZ \to [0, C)$ ($m \ge 2$) uses at least three distinct colors on every non-trivial cyclic $4$-AP $(a,\allowbreak a+d,\allowbreak a+2d,\allowbreak a+3d) \pmod m$ ($1 \le d < m$), then the base-$m$ digit product coloring $\mathrm{liftColoring}(m, C, \mathrm{base}, t)$ proves $h(m^t) \le C^t$ for every $t \in \NN$.
+  \item \textup{(\code{erdos160_tower_43_9_all_t}, \code{_41_9_all_t}, \code{_31_8_all_t})} Explicit kernel-checked cyclic bases certify, for every $t \in \NN$:
+  \begin{align*}
+    h(43^t) &\le 9^t && (43^{584} < 9^{1000} < 43^{585},\ \log_{43} 9 \approx 0.584182),\\
+    h(41^t) &\le 9^t && (41^{591} < 9^{1000} < 41^{592},\ \log_{41} 9 \approx 0.591674),\\
+    h(31^t) &\le 8^t && (31^{605} < 8^{1000} < 31^{606},\ \log_{31} 8 \approx 0.605547).
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+All three exponents strictly improve the prior Lean-formalized cyclic-lift tower $h(23^t) \le 7^t$ ($\log_{23} 7 > 0.620$, \code{0TH-2026-082}~\cite{Donahue2026V67}).
+We explicitly note that non-cyclic / modular constructions in the literature (notably Zach Hunter's $h(N) \ll N^{\log 3/\log 22 + o(1)} \approx N^{0.355}$) achieve smaller asymptotic exponents; our contribution here is the zero-Mathlib machine-checked lifting theorem and sharper pure-cyclic bases.
+
+\subsection{Extending Unbroken Formal Paley--S\'ark\"ozy Coverage Through \texorpdfstring{$p = 541$}{p = 541}}
+For a prime $p \equiv 1 \pmod 4$, a subset $A \subseteq \FF_p$ is square-difference-free (\code{IsSqDiffFree p A}) iff it is an independent set (equivalently a clique, by self-complementarity) of the Paley graph $P_p$~\cite{Sarkozy1978,HansonPetridis2021}.
+Using affine QR-transitivity to anchor $\{0, g\}$ (for a quadratic non-residue $g$) paired with a proved-sound depth-$10$ bit-free clique refuter (\code{PaleyCore.lean}, \code{decide +kernel}), we certify all six consecutive primes $p \equiv 1 \pmod 4$ in $[449, 541]$ (Table~\ref{tab:paley}).
+Primes $449, 457, 461$ were previously certified in \code{0TH-2026-086}~\cite{Donahue2026SevenPillars} and are independently cross-verified here; primes $509, 521, 541$ are three brand-new exact closures extending the fleet's unbroken consecutive Paley--S\'ark\"ozy chain from $44$ primes ($\le 461$) to \textbf{47 consecutive primes through $p = 541$}.
+
+\begin{table}[htbp]
+\centering
+\caption{Six consecutive pure-kernel Paley--S\'ark\"ozy closures $449 \le p \le 541$ (Crown~10).}
+\label{tab:paley}
+\scriptsize
+\begin{tabular}{@{}cccll@{}}
+\toprule
+Prime $p$ & $\alpha(P_p)$ & Anchor $g$ & Verified Square-Difference-Free Witness & Status \\
+\midrule
+$449$ & $9$ & $3$ & $\{0, 3, 419, 422, 284, 119, 188, 136, 267\}$ & Cross-check (\code{0TH-2026-086}) \\
+$457$ & $11$ & $5$ & $\{0, 5, 377, 422, 417, 142, 351, 340, 211, 31, 280\}$ & Cross-check (\code{0TH-2026-086}) \\
+$461$ & $11$ & $2$ & $\{0, 2, 453, 421, 419, 411, 243, 235, 233, 29, 178\}$ & Cross-check (\code{0TH-2026-086}) \\
+$509$ & $9$ & $2$ & $\{0, 2, 469, 501, 461, 269, 257, 451, 259\}$ & \textbf{New} (Prime \#45) \\
+$521$ & $9$ & $3$ & $\{0, 3, 518, 371, 491, 365, 458, 184, 73\}$ & \textbf{New} (Prime \#46) \\
+$541$ & $11$ & $2$ & $\{0, 2, 533, 447, 503, 489, 376, 294, 280, 270, 208\}$ & \textbf{New} (Prime \#47) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Pillar 6: Universal Two-Parameter and Fermat Odd-Cycle Shannon Capacity Towers}
+\label{sec:pillar6}
+
+Let $\alpha(C_n^{\boxtimes D})$ denote the independence number of the $D$-fold strong graph product of the odd cycle $C_n$, so that $\Theta(C_n) = \sup_{D \ge 1} \alpha(C_n^{\boxtimes D})^{1/D}$ is its Shannon capacity~\cite{Lovasz1979,Bohman2003,PolakSchrijver2019}.
+In \code{SaturationK4AndShannonTower.lean}, the predicate \code{HasCycleStrongPowIndep n D M} asserts an explicit encoding $\mathrm{enc} : \mathrm{Fin}\,M \to (\mathrm{Fin}\,D \to \mathrm{Fin}\,n)$ whose distinct codewords differ by more than $1 \pmod n$ in at least one coordinate.
+
+\begin{theorem}[Crown 11a--11b: Universal Two-Parameter and Infinite Fermat Shannon Towers]
+\label{thm:shannon_tower}
+In \textup{\code{Unexplored.SatK4Shannon}}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \textup{(\code{shannon_capacity_two_param_infinite_tower})} For every $b \ge 1$, every $j \ge 2^b$, and every $n \ge 2^b j + 1$,
+  \[
+    \alpha\bigl(C_n^{\boxtimes 2b}\bigr) \;\ge\; (j^2 + 1)\, n^{2b - 2}.
+  \]
+  \item \textup{(\code{shannon_capacity_fermat_tower_all_b})} Specializing $j = 2^b$ and $n = 4^b + 1$ yields, for every integer $b \ge 1$,
+  \[
+    \alpha\bigl(C_{4^b + 1}^{\boxtimes 2b}\bigr) \;\ge\; (4^b + 1)^{2b - 1},
+    \qquad\text{so}\qquad
+    \Theta(C_{4^b + 1}) \;\ge\; (4^b + 1)^{\frac{2b - 1}{2b}}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Each codeword packs a seed $s \in [0, M)$ ($M = j^2 + 1$) and $2b - 2$ base-$n$ digits split into two blocks of $b - 1$ digits each.
+Each block appends a binary-weighted syndrome check digit $(2 \sum_{i=0}^{b-2} 2^i d_i + \mathrm{tag}_r(s)) \bmod n$, where $\mathrm{tag}_0(s) = \lfloor n s / M \rfloor$ and $\mathrm{tag}_1(s) = \lfloor n ((js) \bmod M) / M \rfloor$.
+Because any coordinate-wise perturbation $\delta_i \in \{-1, 0, +1\}$ shifts $2 \sum_{i=0}^{b-2} 2^i \delta_i$ by at most $2(2^{b-1}-1) = 2^b - 2$, two codewords that are adjacent or equal in every coordinate must have tags within cyclic distance $2^b - 1$, and when the tags agree, binary uniqueness forces every digit $d_i$ to agree (\code{syndrome_close_and_unique_all_b}).
+For distinct seeds $s_1 \ne s_2$, the algebraic threshold $n \ge 2^b j + 1$ guarantees that either $d = s_2 - s_1$ or $(jd) \bmod (j^2+1)$ lies in the wide safety band $[2^b M/n, (n-2^b)M/n]$, separating $\mathrm{tag}_0$ or $\mathrm{tag}_1$ by at least $2^b$ modulo~$n$ (\code{rounded_apart_W}).
+\end{proof}
+
+Notice that $b = 1$ recovers Lov\'asz's classic $\alpha(C_5^{\boxtimes 2}) \ge 5$ ($\Theta(C_5) = \sqrt{5}$)~\cite{Lovasz1979}, $b = 2$ gives $\Theta(C_{17}) \ge 17^{3/4}$, $b = 3$ certifies $\Theta(C_{65}) \ge 65^{5/6} > 32.416127400968$ (strictly beating \code{0TH-2026-084}'s $D=8$ bound $32.358681$ on $C_{65}$!), and $b = 4$ certifies $\Theta(C_{257}) \ge 257^{7/8} > 128.437393344614$.
+Additionally, our $4$-block $D=8$ cyclic quotient engine (\code{packing_d8_of_sym}) closes eight previously uncovered odd cycles $C_{47}$ through $C_{83}$ with exact $12$-decimal integer floors (Table~\ref{tab:shannon}).
+
+\begin{table}[htbp]
+\centering
+\caption{Fermat-tower records ($C_{65}, C_{257}$) and eight new zero-overlap $D=8$ odd-cycle Shannon capacity lower bounds (Crown~11b--11c). Every $12$-decimal floor $L$ is certified by exact integer powering $L^D \le \alpha \cdot 10^{12 D} < (L+1)^D$.}
+\label{tab:shannon}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$C_n$ & $D$ & Multiplier $(M; c_1, c_2, c_3)$ & Certified $\alpha(C_n^{\boxtimes D}) \ge$ & Exact $12$-Dec.\ Floor $\Theta(C_n) \ge$ & Notes \\
+\midrule
+$C_{65}$ & $6$ & Fermat $b=3$ ($j=8$) & $65^5 = 1{,}160{,}290{,}625$ & $32.416127400968$ & Beats \texttt{0TH-2026-084} ($32.358681$) \\
+$C_{257}$ & $8$ & Fermat $b=4$ ($j=16$) & $257^7$ & $128.437393344614$ & Infinite Fermat $b=4$ \\
+\midrule
+$C_{47}$ & $8$ & $(16544;\, 11, 128, 1413)$ & $80{,}729{,}442{,}464$ & $23.087610877827$ & Zero-overlap $D=8$ \\
+$C_{51}$ & $8$ & $(23253;\, 12, 152, 1827)$ & $157{,}311{,}218{,}853$ & $25.095448517506$ & Zero-overlap $D=8$ \\
+$C_{55}$ & $8$ & $(31817;\, 13, 178, 2317)$ & $291{,}145{,}435{,}625$ & $27.102774284188$ & Zero-overlap $D=8$ \\
+$C_{59}$ & $8$ & $(42539;\, 14, 206, 2885)$ & $515{,}460{,}419{,}579$ & $29.108807586956$ & Zero-overlap $D=8$ \\
+$C_{71}$ & $8$ & $(90826;\, 17, 301, 5117)$ & $2{,}308{,}041{,}338{,}506$ & $35.107948117170$ & Zero-overlap $D=8$ \\
+$C_{75}$ & $8$ & $(113400;\, 18, 336, 6048)$ & $3{,}588{,}046{,}875{,}000$ & $37.098578019097$ & Zero-overlap $D=8$ \\
+$C_{79}$ & $8$ & $(140343;\, 19, 374, 7106)$ & $5{,}466{,}371{,}217{,}783$ & $39.103208184813$ & Zero-overlap $D=8$ \\
+$C_{83}$ & $8$ & $(171810;\, 20, 414, 8289)$ & $8{,}153{,}814{,}131{,}010$ & $41.107408702360$ & Zero-overlap $D=8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Lean 4 Verification Architecture, Fidelity, and Honest Boundaries}
+\label{sec:verification}
+
+The repository \code{0thernes/erdos-142-unexplored-frontiers} consists of \code{16} Lean~4.36.0 files (\code{13,989} lines, \code{481} theorems, \code{706} total declarations) organized into twelve \code{Unexplored.*} core modules plus the Palomar verification interface (\code{UnexploredFrontiers.lean}, \code{Challenge.lean} at \code{190} lines with pure \code{Prop} specifications \code{C1}--\code{C6} and zero \code{sorry}, \code{Solution.lean} discharging all six challenges together with five \code{NonVacuity} witnesses and six \code{AdversarialTests} strictness/refutation theorems, and \code{VerifyAxioms.lean}).
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Minimal Trust Base:} Zero Mathlib or external Lean dependencies; \code{autoImplicit = false}; \code{warningAsError = true}; zero \code{sorry}, \code{admit}, \code{native\_decide}, \code{unsafe}, \code{partial}, \code{@[extern]}, or custom \code{axiom} declarations.
+  \item \textbf{Axiom Audit:} All \code{64} audited declarations in \code{VerifyAxioms.lean} depend strictly on subsets of \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\} (\code{rothN0_double_exp_upper} uses strictly \{\code{propext}, \code{Quot.sound}\}, and \code{empty_4ap_free_violates_saturation} uses zero axioms).
+  \item \textbf{Independent Kernel Replay \& Zero-Float Oracle:} Both \code{UnexploredFrontiers} and \code{Solution} pass \code{lake env leanchecker --fresh} with exit code~\code{0}. The independent script \code{scripts/verify_unexplored.py --with-lean} self-audits its Python AST for zero floats and zero true-division operators (\code{ast.Div}), checks all six pillars plus ten negative controls in exact integer arithmetic, audits all \code{16} Lean files, and verifies live rejection of tampered \code{sorry} and false proof files.
+  \item \textbf{Honest Scope \& AI Disclosure:} Erd\H{o}s Problem~\#142, asymptotic improvements on $r_3(N), r_4(N), r_k(N)$ beyond Kelley--Meka / Green--Tao / Leng--Sah--Sawhney, asymptotic Erd\H{o}s~\#160, exact $\Theta(C_n)$ ($n \ge 7$), and Singularities~\code{S1}--\code{S5} remain open. This work has not undergone external peer review; mathematical synthesis, Lean formalization, oracle verification, and LaTeX typesetting were performed with AI assistance under the direction and verification of the author.
+\end{itemize}
+
+\FloatBarrier
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

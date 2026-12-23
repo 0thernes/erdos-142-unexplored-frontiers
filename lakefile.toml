@@ -1,0 +1,22 @@
+name = "erdos_142_unexplored_frontiers"
+version = "1.0.0"
+defaultTargets = ["UnexploredFrontiers", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Unexplored"
+
+[[lean_lib]]
+name = "UnexploredFrontiers"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

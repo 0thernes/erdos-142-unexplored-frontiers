@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, oracle, or monograph, please cite it as below."
+title: "Six Unexplored Frontiers of Additive Combinatorics and Erdos Problem #142 in Zero-Mathlib Lean 4: Double-Exponential Fourier Roth, Croot-Sisask Almost-Periodicity, Infinite Non-Abelian & 3D-Corner Extremals, All-N k=4 Saturation, Erdos #160 Towers, Paley-Sarkozy Through p=541, and the Infinite Fermat Odd-Cycle Shannon Tower"
+version: 1.0.0
+date-released: 2026-12-23
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/erdos-142-unexplored-frontiers"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+keywords:
+  - "additive combinatorics"
+  - "Erdos problem 142"
+  - "Roth theorem"
+  - "Croot-Sisask almost-periodicity"
+  - "Kelley-Meka"
+  - "3D corners"
+  - "non-abelian groups"
+  - "k-AP saturation"
+  - "Erdos problem 160"
+  - "Paley graphs"
+  - "Shannon capacity of odd cycles"
+  - "Lean 4"
+  - "formal verification"

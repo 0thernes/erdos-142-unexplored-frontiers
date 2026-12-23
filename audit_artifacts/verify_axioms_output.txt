@@ -1,0 +1,80 @@
+'UnexploredFrontiers.unexplored_frontiers_master_crown_summary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Solution.solve_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_all_unexplored_frontiers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.IntegerRoth.roth_1953_integer_effective_quantitative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Unexplored.IntegerRoth.rothN0_double_exp_upper' depends on axioms: [propext, Quot.sound]
+'Unexplored.IntegerRoth.varnavides_integer_3ap_supersaturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Unexplored.CrootSisaskKM.croot_sisask_almost_periodicity_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.CrootSisaskKM.croot_sisask_almost_periodicity_L4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.CrootSisaskKM.kelley_meka_physical_all_degree_positivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Unexplored.CrootSisaskKM.kelley_meka_physical_sifting_L2m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.CrootSisaskKM.kelley_meka_3ap_free_additive_energy_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Unexplored.Corners3DNonAbelian.corners3D_Z3_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.corners3D_Z3_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.corners3D_Z3_exact_and_lp_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Unexplored.Corners3DNonAbelian.corners3D_F3n_all_n_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.dihedral_prog_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.dihedral_eq_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.dicyclic_eq_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.dihedral_26_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.heis3_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.c9c3_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.dihedral_28_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.dicyclic_28_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.dihedral_30_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.c3d10_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.Corners3DNonAbelian.c5s3_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.saturation_k4_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.PaleyErdos160.erdos160_cyclic_lift_all_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.PaleyErdos160.erdos160_tower_43_9_all_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.PaleyErdos160.erdos160_tower_41_9_all_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.PaleyErdos160.erdos160_tower_31_8_all_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.PaleyErdos160.paley_sarkozy_449_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.PaleyErdos160.paley_sarkozy_457_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.PaleyErdos160.paley_sarkozy_461_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.PaleyErdos160.paley_sarkozy_509_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.PaleyErdos160.paley_sarkozy_521_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.PaleyErdos160.paley_sarkozy_541_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.shannon_capacity_two_param_infinite_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Unexplored.SatK4Shannon.shannon_capacity_fermat_tower_all_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.shannon_fermat_c65_and_c257_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.c47_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.c51_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.c55_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.c59_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.c71_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.c75_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.c79_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unexplored.SatK4Shannon.c83_shannon_d8_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.NonVacuity.roth_nonvacuity' depends on axioms: [propext, Quot.sound]
+'Solution.NonVacuity.croot_sisask_kelley_meka_nonvacuity' depends on axioms: [propext]
+'Solution.NonVacuity.saturation_k4_nonvacuity' depends on axioms: [propext, Quot.sound]
+'Solution.NonVacuity.erdos160_and_paley_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.NonVacuity.shannon_fermat_b1_recovers_c5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.AdversarialTests.empty_4ap_free_violates_saturation' does not depend on any axioms
+'Solution.AdversarialTests.corners3D_Z3_no_size_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.AdversarialTests.heis3_eq_beats_f3_3_and_stops_at_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Solution.AdversarialTests.erdos160_strict_exponent_beat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.AdversarialTests.shannon_c65_strictly_beats_084' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.AdversarialTests.paley_541_no_size_12' depends on axioms: [propext, Classical.choice, Quot.sound]
