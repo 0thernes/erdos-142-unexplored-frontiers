@@ -1,0 +1,37 @@
+{
+  "title": "Six Unexplored Frontiers of Additive Combinatorics and Erdos Problem #142 in Zero-Mathlib Lean 4: Double-Exponential Fourier Roth & Varnavides, Croot-Sisask L2/L4 & Kelley-Meka Physical Sifting, 3D Corners & Complete Order 26-30 Non-Abelian Atlas, All-N k=4 Saturation, All-t Erdos #160 & 47 Consecutive Paley Primes (<=541), and Universal Fermat & D=8 Odd-Cycle Shannon Towers",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-23",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "description": "Zero-Mathlib, zero-floating-point Lean 4.36.0 formalization (16 files, 13,989 lines, 706 decls / 481 theorems [431 public], 64/64 audited declarations strictly in [propext, Classical.choice, Quot.sound], Ubuntu lake env leanchecker --fresh UnexploredFrontiers & Solution exit 0 in CI #51276608170, AST zero-float zero-ast.Div Python oracle 241/241 + live sorry/1=2 tamper rejection, 9-page 0-warning 0-overfull AMS-LaTeX monograph): (1) First zero-Mathlib Fourier-analytic integer Roth (1953) over exact Q(i) via Pythagorean rational unit-circle stepping (no Szemeredi Regularity Lemma!) with explicit double-exponential rothN0(D) <= 2^(2^(16384*D)) (r_3(N) = O(N/log log N), zero Classical.choice in bound!) + quantitative integer Varnavides supersaturation; (2) Combinatorial Croot-Sisask (2010, GAFA) L^2 & L^4 almost-periodicity + Fourier-free Kelley-Meka physical-space all-degree positivity, L^{2m}-sifting, and sharp 3-AP-free additive-energy excess over arbitrary finite abelian groups; (3) Strict 20->18 3D-corners LP integrality gap in (Z/3Z)^3, unconditional all-n 3*c_3(F_3^n) <= 2*27^n, brand-new infinite square-locking closed forms r_3^{eq}(D_{2m}) = m+1 (odd)/m+2 (even) (forall m>=3) & r_3^{eq}(Dic_{4m}) = 2m (odd)/2m+2 (even) (forall m>=2), and 7 brand-new exact order 26-30 non-abelian groups D_26(8,14), C_9 sdp C_3(8,8), D_28(12,16), Dic_28(8,14), D_30(8,16), C_3 x D_10(8,12), C_5 x S_3(8,10) completing 8/8 orders 26-30; (4) Unconditional all-N k=4 arithmetic-progression saturation 3(N-1) <= 2|A|^2 (zero linear error!) & 25(N-1) <= 18|A|^2; (5) Universal all-t Erdos #160 cyclic-lift theorem instantiated at h(43^t) <= 9^t (log_43 9 ~ 0.584182), h(41^t) <= 9^t, h(31^t) <= 8^t + 3 brand-new pure-kernel Paley-Sarkozy closures alpha(P_509)=9, alpha(P_521)=9, alpha(P_541)=11 extending unbroken formal coverage to 47 consecutive primes p=1 mod 4 <= 541; (6) Universal 2-parameter infinite odd-cycle Shannon tower alpha(C_n^{2b}) >= (j^2+1)n^{2b-2}, infinite Fermat tower alpha(C_{4^b+1}^{2b}) >= (4^b+1)^{2b-1} certifying Theta(C_65) >= 65^{5/6} > 32.416127400968 (beating 0TH-2026-084 & 0TH-2026-087) & Theta(C_257) >= 257^{7/8} > 128.437393344614, plus 8 zero-overlap D=8 records C_47, C_51, C_55, C_59, C_71, C_75, C_79, C_83. AI-assisted independent research; not externally peer reviewed. Erdős Problem #142 remains open.",
+  "keywords": [
+    "Erdős Problem #142",
+    "progression-free sets",
+    "additive combinatorics",
+    "Lean 4",
+    "formal verification",
+    "0thernes 0TH-2026-088"
+  ],
+  "notes": "Master Research Archive ID: 0TH-2026-088 (https://github.com/0thernes/0thernes-research-archive). Independent research preprint; not externally peer reviewed; AI-assisted under human direction.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/erdos-142-unexplored-frontiers/releases/tag/v1.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/swh:1:rev:35630914cc4ee41d7a2fd4200d58b18fe34a3d39",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    }
+  ]
+}
